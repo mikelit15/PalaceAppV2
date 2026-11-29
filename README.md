@@ -2,6 +2,8 @@
 
 This is the single-player desktop edition of Palace. One person plays against as many as three computer opponents, all on the same machine. The first decision comes before anyone takes a turn. Out of six cards in hand, which three are worth saving face up for the end of the game?
 
+An opponent's exposed cards give you some information now about a turn that might be many draws away. You can keep a pair together, save a ten to clear a difficult pile, or get stuck picking the whole pile up. The game handles the deal, computer decisions, draw pile, and final blind plays locally.
+
 ![Palace table after the opening selection, with a player's hand and table cards arranged opposite a CPU opponent](docs/screenshots/table.png)
 
 *A two-player game against the CPU, just after the opening cards have been confirmed.*
@@ -16,9 +18,19 @@ On **Play**, choose a player count and difficulty. Outline three cards and press
 
 After the draw deck runs out, players work through their remaining hand, their three face-up cards, then their face-down cards. The first out wins. The **Rules** screen explains the special cards. **Online** opens a lobby menu whose Host and Join buttons have no connection handlers.
 
+## Reading the table
+
+A two-player deal uses nine cards per person and leaves 34 in the draw deck. The three bottom cards remain hidden while you choose which three of the other six to expose. The cards left in your hand are the ones you can play immediately. Clicking a selection again lets you change your mind before confirming it.
+
+On a normal turn you can select several cards of the same rank. Say the pile shows an eight and you have two nines. Playing both removes two cards from your hand, and the game draws replacements until you have three in hand or the deck runs out. Four consecutive cards of the same rank on the pile clear it, even if different players contributed them. Picking up adds the pile to your hand, so you may have many more than three cards to shed.
+
+The endgame changes what information you have. Face-up table cards become available once your hand and the draw deck are empty. After those, you choose among the three blind cards. A revealed card that cannot legally go on the pile makes you take it up. The computer's face-down plays use the same uncertainty. [Turn and endgame rules](Controller.py) · [Player card collections](Player.py)
+
 ## How the computer plays
 
 The Python controller manages the pile and turn order. A separate AI player picks the computer's moves. On Easy, it looks for the lowest playable ordinary card before spending a two or ten. **Hard** and **Impossible** call the same strategy in V2. PySide6 supplies the Qt windows and clickable card controls. The cards use local artwork, and `pyqtdarktheme` supplies the Qt theme. [Controller](Controller.py) · [AI player](AIPlayer.py) · [Card artwork](_internal/palaceData/cards)
+
+On Medium, the AI distinguishes ordinary cards from twos and tens, prefers a playable seven on a nonempty pile, and can place matching low cards together. Those decisions explain why an opponent might play two cards on one turn and leave a higher single card in hand. The difficulty setting changes the move selector, while the controller still runs the deal, validates human plays, and advances the table. [Difficulty selection](HomeScreen.py)
 
 ## Run locally
 
