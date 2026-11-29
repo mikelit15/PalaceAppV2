@@ -18,6 +18,16 @@ On **Play**, choose a player count and difficulty. Outline three cards and press
 
 After the draw deck runs out, players work through their remaining hand, their three face-up cards, then their face-down cards. The first out wins. The **Rules** screen explains the special cards. **Online** opens a lobby menu whose Host and Join buttons have no connection handlers.
 
+## Choosing a three-player deal
+
+![The actual setup dialog with Player vs. CPU vs. CPU and Medium selected](docs/screenshots/three-player-setup.png)
+
+*This combination gives one human and two computer seats. The match starts when you press OK.*
+
+The choice of table size changes how long you can rely on drawing replacements. At the table pictured in the setup dialog, 27 cards leave the deck at the deal and 25 remain. With one computer opponent the corresponding stock is 34. The six cards you see are all candidates for the face-up row. Putting three there leaves the other three available from your first turn. The three already face down remain a surprise even to you.
+
+Suppose your hand later holds two nines and a ten over an eight. Putting down both nines spends the pair and draws up to two replacements. Playing the ten clears the pile and lets you lead again, but spends a card that could have cleared a harder pile later. Near the end, check the deck count before making the same choice. Once the stock is empty the pair leaves your hand two cards smaller. Only after that hand empties do the cards you set aside in the opening become available. [Selection dialog](HomeScreen.py) · [Turn and draw logic](Controller.py)
+
 ## Reading the table
 
 A two-player deal uses nine cards per person and leaves 34 in the draw deck. The three bottom cards remain hidden while you choose which three of the other six to expose. The cards left in your hand are the ones you can play immediately. Clicking a selection again lets you change your mind before confirming it.
